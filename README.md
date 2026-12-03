@@ -65,9 +65,18 @@ Plagiarism is not tolerated in any form (including AI/self-plagiarism). You are 
 
 19.11 - Lesson 7. Behavioural and event driven strategies. [Link](https://github.com/jmichankow/aais_2627/blob/main/lessons/lesson07_event.md)
 
-26.11 - Lesson 8. Risk adjusted performance metrics. [Link](https://github.com/jmichankow/aais_2627/blob/main/lessons/lesson08_risk.md)
+26.11 - Lesson 8. Risk adjusted performance metrics, pt 1. [Link](https://github.com/jmichankow/aais_2627/blob/main/lessons/lesson08_risk.md)
+
+03.12 - Lesson 8. Risk adjusted performance metrics, pt 2. [Link](https://github.com/jmichankow/aais_2627/blob/main/lessons/lesson08_risk.md)
 
 ## Reading
 
 - Bodie, Kane & Marcus, *Essentials of Investments* 
 - López de Prado, *Advances in Financial Machine Learning*
+
+Lighter
+
+- Zeke Faux, *Number Go Up*
+- Michael Lewis, *The Big Short*
+- Gregory Zuckerman, *The Man Who Solved The Market*
+- Jack Schwager, *Market Wizards* (series)

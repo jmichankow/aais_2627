@@ -83,7 +83,7 @@ Returns above the target contribute zero. This answers the objection that volati
 
     VaR_α = − quantile_{1−α}(r)
 
-expressed as a positive loss. A one-day 95% VaR of 2% means that on 95% of days the loss is smaller than 2%, and on the remaining 5% it is larger. VaR is widely used and reported, and it has one serious flaw: **it says nothing about how large the loss is once the threshold is breached.** Two strategies can have the same VaR while one loses slightly more than the threshold in the bad 5% and the other loses everything.
+expressed as a positive loss. A one-day **95% VaR of 2% means that on 95% of days the loss is smaller than 2%, and on the remaining 5% it is larger**. VaR is widely used and reported, and it has one serious flaw: **it says nothing about how large the loss is once the threshold is breached.** Two strategies can have the same VaR while one loses slightly more than the threshold in the bad 5% and the other loses everything.
 
 Conditional Value at Risk (CVaR), also called **expected shortfall**, fixes that flaw by averaging the losses in the tail beyond the VaR:
 
@@ -167,9 +167,9 @@ These four cover the common cases. Each is a return divided by a risk measure, a
 
 Match the risk measure to the shape of the losses. If the return distribution is roughly symmetric, volatility describes it well and the Sharpe ratio is adequate. If the distribution is skewed, with occasional large losses, volatility understates the risk and the Sharpe ratio flatters the strategy; report the Sortino ratio and a tail measure (CVaR) alongside it. If the binding concern is a sustained decline in capital rather than day-to-day scatter, drawdown and the Calmar ratio are the relevant measures.
 
-Understand what the Sharpe ratio can be made to hide. Because the Sharpe ratio uses only the mean and the volatility, a strategy can raise it by selling tail risk: writing options, running short-volatility positions, or any trade that collects a small steady premium in exchange for a rare large loss. Such a strategy shows many small gains, which lowers measured volatility and raises the Sharpe ratio, while the rare loss that defines its true risk does not appear in the sample until it happens. This is not a hypothetical; it is the standard failure mode of strategies that report high Sharpe ratios and then lose most of their value in a single episode. A high Sharpe ratio combined with negative skew is a warning, not a recommendation. This is the concrete form of the course's recurring point that volatility understates the risk of these strategies.
+Understand what the Sharpe ratio can be made to hide. Because the Sharpe ratio uses only the mean and the volatility, a strategy can raise it by selling tail risk: writing options, running short-volatility positions, or any trade that collects a small steady premium in exchange for a rare large loss. Such a strategy **shows many small gains, which lowers measured volatility and raises the Sharpe ratio, while the rare loss that defines its true risk does not appear in the sample until it happens**. This is not a hypothetical; it is the standard failure mode of strategies that report high Sharpe ratios and then lose most of their value in a single episode. A high Sharpe ratio combined with negative skew is a warning, not a recommendation. This is the concrete form of the course's recurring point that volatility understates the risk of these strategies.
 
-Report a small set, not one number. Because each ratio captures a different aspect, the practice is to report several: a Sharpe ratio for the headline, a Sortino ratio to expose asymmetry, a maximum drawdown and Calmar ratio for the path, and the higher moments (skewness and kurtosis) of the return distribution so the reader can see directly whether the Sharpe ratio is trustworthy. A strategy that looks good on all of these is more convincing than one that looks good on the single metric its author chose to show.
+**Report a small set**, not one number. Because each ratio captures a different aspect, the practice is to report several: a Sharpe ratio for the headline, a Sortino ratio to expose asymmetry, a maximum drawdown and Calmar ratio for the path, and the higher moments (skewness and kurtosis) of the return distribution so the reader can see directly whether the Sharpe ratio is trustworthy. A strategy that looks good on all of these is more convincing than one that looks good on the single metric its author chose to show.
 
 The general lesson is that the metric is part of the claim. A performance number reported without stating the risk measure, the frequency, the annualisation convention, and whether it is gross or net of costs is not interpretable, and the omission is often where a weak strategy is made to look strong.
 
@@ -179,11 +179,11 @@ The general lesson is that the metric is part of the claim. A performance number
 
 The calculations are short. The errors are almost all in the conventions and the inputs, not in the formulas.
 
-A standard workflow on a return series is: compute the periodic returns from prices; subtract the risk-free rate to form excess returns where the metric requires it; compute the mean, volatility, downside deviation, skewness, and kurtosis; build the cumulative wealth and underwater curves and read off the maximum drawdown and its duration; estimate VaR and CVaR from the empirical quantiles of the return series; then form the ratios of Section 5 and annualise them consistently.
+**A standard workflow** on a return series is: compute the periodic returns from prices; subtract the risk-free rate to form excess returns where the metric requires it; compute the mean, volatility, downside deviation, skewness, and kurtosis; build the cumulative wealth and underwater curves and read off the maximum drawdown and its duration; estimate VaR and CVaR from the empirical quantiles of the return series; then form the ratios of Section 5 and annualise them consistently.
 
 Four conventions decide whether two people's numbers agree.
 
-Frequency and annualisation. State the base frequency and use the matching P (252, 52, or 12). Do not mix, for example computing volatility from daily data and mean return from monthly data.
+**Frequency and annualisation**. State the base frequency and use the matching P (252, 52, or 12). Do not mix, for example computing volatility from daily data and mean return from monthly data.
 
 Gross versus net. Metrics computed before transaction costs overstate performance, and by more for high-turnover strategies, as established in Lessons 5 to 7. Report net figures, and report turnover alongside so the reader can see how large the cost adjustment was.
 
@@ -191,7 +191,7 @@ Risk-free rate. The excess return in the Sharpe and Sortino ratios is relative t
 
 Benchmark choice. The Information ratio depends entirely on the benchmark. Choosing an easy benchmark inflates it, so the benchmark must match the strategy's asset class and risk (the point returns in Lesson 11 for alternative assets, where an appropriate benchmark is often unavailable).
 
-The output of this step is a small table of metrics that is then used to compare strategies. Every later lesson that reports performance (crypto in Lesson 9, algorithmic strategies in Lesson 10, alternative assets in Lesson 11) uses this same table.
+The output of this step is a **small table of metrics** that is then used to compare strategies. Every later lesson that reports performance (crypto in Lesson 9, algorithmic strategies in Lesson 10, alternative assets in Lesson 11) uses this same table.
 
 ---
 
@@ -205,11 +205,11 @@ The Sharpe ratio has a known standard error. For returns that are independent an
 
 The point of the formula is the dependence on N. A Sharpe ratio of 1 estimated from one year of daily data (N ≈ 252) has a standard error near 0.07, so it is measured reasonably well. The same Sharpe of 1 estimated from one year of monthly data (N = 12) has a standard error near 0.35, so the true value could plausibly be anywhere from roughly 0.3 to 1.7. A strong-looking Sharpe ratio from a short monthly sample is often statistically indistinguishable from zero.
 
-Autocorrelation inflates the Sharpe ratio. The √P annualisation in Section 1 assumes returns are independent across time. Strategies that hold illiquid positions or smooth their marked prices (common in some hedge-fund and alternative-asset returns) show positively autocorrelated returns, which makes the measured volatility too low and the annualised Sharpe ratio too high. The correction reduces the ratio and is standard when evaluating monthly hedge-fund returns.
+**Autocorrelation inflates the Sharpe ratio**. The √P annualisation in Section 1 assumes returns are independent across time. Strategies that hold illiquid positions or smooth their marked prices (common in some hedge-fund and alternative-asset returns) show positively autocorrelated returns, which makes the measured volatility too low and the annualised Sharpe ratio too high. The correction reduces the ratio and is standard when evaluating monthly hedge-fund returns.
 
-Multiple testing inflates the best result. Every strategy in this course was one of many that were tried, as the backtesting sections of Lessons 5 to 7 stressed. If a hundred variants are tested and the best is reported, its Sharpe ratio is biased upward by selection alone, even if none of the variants has a real edge. The deflated Sharpe ratio (Bailey and López de Prado, 2014) adjusts the observed Sharpe ratio for the number of trials and the non-normality of the returns, and gives the probability that the true Sharpe ratio is above zero. The practical rule is to record how many configurations were tested and to treat a headline metric selected from many as provisional.
+**Multiple testing inflates the best result**. Every strategy in this course was one of many that were tried, as the backtesting sections of Lessons 5 to 7 stressed. **If a hundred variants are tested and the best is reported, its Sharpe ratio is biased upward by selection alone**, even if none of the variants has a real edge. The deflated Sharpe ratio (Bailey and López de Prado, 2014) adjusts the observed Sharpe ratio for the number of trials and the non-normality of the returns, and gives the probability that the true Sharpe ratio is above zero. The practical rule is to record how many configurations were tested and to treat a headline metric selected from many as provisional.
 
-The conclusion for the course is that a performance metric should be reported with its sample length, its frequency, and the number of variants tested, and that a metric from a short or heavily searched backtest should be treated as an upper bound on the strategy's real performance rather than an estimate of it.
+The conclusion for the course is that **a performance metric should be reported with its sample length, its frequency, and the number of variants tested, and that a metric from a short or heavily searched backtest** should be treated as an upper bound on the strategy's real performance rather than an estimate of it.
 
 ---
 
