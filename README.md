@@ -69,6 +69,8 @@ Plagiarism is not tolerated in any form (including AI/self-plagiarism). You are 
 
 03.12 - Lesson 8. Risk adjusted performance metrics, pt 2. [Link](https://github.com/jmichankow/aais_2627/blob/main/lessons/lesson08_risk.md)
 
+10.12 - Lesson 9. Strategies in crypto markets [Link](https://github.com/jmichankow/aais_2627/blob/main/lessons/lesson09_crypto.md)
+
 ## Reading
 
 - Bodie, Kane & Marcus, *Essentials of Investments* 
